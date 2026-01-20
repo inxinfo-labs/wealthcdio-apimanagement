@@ -1,0 +1,55 @@
+Postman Collection:
+
+https://restless-equinox-727391.postman.co/workspace/Kafka-apis~d24fad74-ebf3-4dda-a0d9-2db15ac3c350/collection/1929922-eb2a05d7-1b49-400b-8da6-85f56e87e33b?action=share&source=copy-link&creator=1929922
+
+
+
+https://restless-equinox-727391.postman.co/workspace/Kafka-apis~d24fad74-ebf3-4dda-a0d9-2db15ac3c350/collection/1929922-eb2a05d7-1b49-400b-8da6-85f56e87e33b?action=share&creator=1929922
+
+
+Entities:
+-----------------------
+Intersection
+id (PK) → Long
+paused → boolean
+
++++++++++++++++++++++++++
+TrafficLight
+id (PK) → Long
+intersectionId (FK → Intersection.id)
+direction → Enum (NORTH, SOUTH, EAST, WEST)
+color → Enum (RED, YELLOW, GREEN)
+
++++++++++++++++++++++++++++++++
+StateHistory
+id (PK) → Long
+intersectionId (FK → Intersection.id)
+stateSnapshot → String (JSON string of current states)
+changedAt → LocalDateTime
+
+===============================
+Relationships
+Intersection 1 --- * TrafficLight
+One intersection has 4 lights (N/S/E/W)
+Intersection 1 --- * StateHistory
+
+One intersection can have multiple history entries
+
+Diagram (Text Representation)
++----------------+
+|  Intersection  |
++----------------+
+| id (PK)        |
+| paused         |
++----------------+
+       |1
+       |
+       |*
++----------------+           +----------------+
+|  TrafficLight  |           |  StateHistory  |
++----------------+           +----------------+
+| id (PK)        |           | id (PK)        |
+| intersectionId |-----------| intersectionId |
+| direction      |           | stateSnapshot  |
+| color          |           | changedAt      |
++----------------+           +----------------+
